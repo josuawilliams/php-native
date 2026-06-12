@@ -6,10 +6,12 @@ $password = "";
 $database = "project_3";
 
 try {
-    $connection = new mysqli($host, $username, $password, $database);
-    if($connection->connect_error){
-        die("Connection failed: " . $connection->connect_error);
-    }
+    $connection = new PDO(
+        "mysql:host=$host;dbname=$database;charset=utf8mb4",
+        $username,
+        $password
+    );
+    $connection->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $e) {
-    echo "Connection failed: " . $e->getMessage();
+   die("Connection failed: " . $e->getMessage());
 }
